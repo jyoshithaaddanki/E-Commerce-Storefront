@@ -47,25 +47,33 @@ function Products() {
   }
 
   if (loading) return <h2 className="message">Loading products...</h2>;
-  if (error) return <h2 className="message">{error}</h2>;
+
+  if (error) {
+    return (
+      <div className="message">
+        <h2>{error}</h2>
+        <button onClick={() => window.location.reload()}>Try Again</button>
+      </div>
+    );
+  }
 
   return (
-    <div className="products-page">
-      <h1>Our Products</h1>
-      <p className="subtitle">Explore our latest collection</p>
+    <main className="products-page">
+      <div className="products-heading">
+        <span>OUR COLLECTION</span>
+        <h1>Explore Our Products</h1>
+        <p>Find your favorite products at amazing prices.</p>
+      </div>
 
       <div className="filters">
         <input
           type="text"
-          placeholder="Search products..."
+          placeholder="🔍 Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
           {categories.map((item) => (
             <option key={item} value={item}>
               {item === "all" ? "All Categories" : item}
@@ -74,25 +82,38 @@ function Products() {
         </select>
 
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="default">Default Sorting</option>
+          <option value="default">Sort By</option>
           <option value="low">Price: Low to High</option>
           <option value="high">Price: High to Low</option>
         </select>
       </div>
 
+      <p className="results-count">
+        Showing {filteredProducts.length} products
+      </p>
+
       <div className="product-grid">
         {filteredProducts.map((product) => (
           <div className="product-card" key={product.id}>
-            <Link to={`/products/${product.id}`}>
-              <img src={product.image} alt={product.title} />
+            <Link
+              to={`/products/${product.id}`}
+              className="product-link"
+            >
+              <div className="product-image">
+                <img src={product.image} alt={product.title} />
+              </div>
+
+              <p className="product-category">{product.category}</p>
               <h3>{product.title}</h3>
             </Link>
 
-            <p className="price">${product.price.toFixed(2)}</p>
+            <div className="product-bottom">
+              <p className="price">${product.price.toFixed(2)}</p>
 
-            <button onClick={() => addToCart(product)}>
-              Add to Cart
-            </button>
+              <button onClick={() => addToCart(product)}>
+                + Add to Cart
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -100,7 +121,7 @@ function Products() {
       {filteredProducts.length === 0 && (
         <p className="message">No products found.</p>
       )}
-    </div>
+    </main>
   );
 }
 
